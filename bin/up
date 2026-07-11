@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Dependency upgrade helper (Maven / versions-maven-plugin).
+#
+# Reports available dependency updates rather than applying them automatically.
+# This repo is maintained solely by Dependabot, which already opens PRs for
+# each upgrade one at a time; auto-applying every latest release in bulk here
+# (versions:use-latest-releases) would fight Dependabot's PRs and could jump
+# past pins/ignores it's configured with (see .github/dependabot.yml). Report
+# first, apply by hand (or via `mvn versions:use-latest-releases -Dincludes=...`)
+# once you've reviewed what's actually safe to bump.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ -x ./mvnw ]; then
+  ./mvnw versions:display-dependency-updates
+else
+  mvn versions:display-dependency-updates
+fi

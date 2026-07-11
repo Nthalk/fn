@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Validate the build locally without CI: run the full Maven test suite.
+# Requires Maven to be installed (no ./mvnw wrapper is checked into this repo).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ -x ./mvnw ]; then
+  ./mvnw -q test
+else
+  mvn -q test
+fi
